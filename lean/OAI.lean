@@ -23,18 +23,30 @@ import OAI.Algebra.OddKaplansky.GeneralTransfer
 import OAI.Algebra.PolynomialChains.Real
 import OAI.Algebra.Universal.Coset
 import OAI.Algebra.Universal.GraphDecidability
+import OAI.AlgebraicGeometry.AbelianModuli.HilbertConstruction.External.SectionProjectiveIdentities
+import OAI.AlgebraicGeometry.AbelianModuli.HilbertConstruction.Graph.BoundPresentationTransport
+import OAI.AlgebraicGeometry.AbelianModuli.ReferenceFamily.ComponentQuotients
 import OAI.AlgebraicGeometry.AbhyankarSathaye.Counterexample
+import OAI.AlgebraicGeometry.Albanese.HodgeComparisonH
+import OAI.AlgebraicGeometry.CartierSections
+import OAI.AlgebraicGeometry.CharacterVarieties
 import OAI.AlgebraicGeometry.CommutingDerivations.OrdinaryExtraMain
+import OAI.AlgebraicGeometry.HodgeConjecture.CMExtraction.GaloisSigns
+import OAI.AlgebraicGeometry.HodgeConjecture.MainSubmission
 import OAI.AlgebraicGeometry.LogKodaira.FiberNegative
 import OAI.AlgebraicGeometry.LogKodaira.RootFactor
 import OAI.AlgebraicGeometry.NumericalDimension.IndexedTransfer
 import OAI.AlgebraicGeometry.NumericalDimension.RelativeNegativity
 import OAI.AlgebraicGeometry.NumericalDimension.TwistedPushforward
+import OAI.AlgebraicGeometry.PELModuli.IntegralModel.Generation
 import OAI.AlgebraicGeometry.PlaneCurves.Nagata
 import OAI.AlgebraicGeometry.RelativeTriviality.RelativeTriviality
 import OAI.AlgebraicGeometry.SectionFields.Main
 import OAI.AlgebraicGeometry.Seshadri.Main
 import OAI.AlgebraicGeometry.Stability.NumericalWalls
+import OAI.AlgebraicGeometry.StableCoordinate.All
+import OAI.AlgebraicGeometry.SurfaceCones
+import OAI.Algorithms.SubexponentialSAT.Main
 import OAI.Analysis.AffineBernstein.Main
 import OAI.Analysis.AllenCahn.Main
 import OAI.Analysis.AncientFlat.Main
@@ -80,6 +92,7 @@ import OAI.Analysis.ForestSpace.Main
 import OAI.Analysis.Fourier.HeightLayers
 import OAI.Analysis.Fourier.SphereExtension
 import OAI.Analysis.FourierExtension.LpEstimate
+import OAI.Analysis.FourierLLogL.PaperMain
 import OAI.Analysis.FreeEntropy.Main
 import OAI.Analysis.FreeGroupFactor.Main
 import OAI.Analysis.FreeWords.Main
@@ -88,6 +101,7 @@ import OAI.Analysis.GroupDeterminants.Main
 import OAI.Analysis.HardSphere.Main
 import OAI.Analysis.HenonEmden.Main
 import OAI.Analysis.HilbertCrouzeix.Main
+import OAI.Analysis.HodgeTheory.Decomposition.HodgeFiltration
 import OAI.Analysis.HotSpots.Main
 import OAI.Analysis.HyperbolicCones
 import OAI.Analysis.Hyperinvariant
@@ -191,6 +205,7 @@ import OAI.Analysis.StrictMeans.Main
 import OAI.Analysis.StructuralCrouzeix.Endpoint
 import OAI.Analysis.SymmetricDomains.Main
 import OAI.Analysis.TemperedDistribution.ConformalIdentities
+import OAI.Analysis.TraceCone.Main
 import OAI.Analysis.TracialCohomology.Vanishing
 import OAI.Analysis.TracialSplitting.Main
 import OAI.Analysis.TreePotential.Main
@@ -227,12 +242,14 @@ import OAI.Combinatorics.FiniteCircle.Main
 import OAI.Combinatorics.GotsmanLinial.Main
 import OAI.Combinatorics.GraphSpectrum.SampledChromatic
 import OAI.Combinatorics.GraphThreshold.Main
+import OAI.Combinatorics.HadwigerCounterexample.Main
 import OAI.Combinatorics.HalvingLines.Main
 import OAI.Combinatorics.Hamiltonian.Main
 import OAI.Combinatorics.Honeycomb.FiniteCylinder
 import OAI.Combinatorics.Honeycomb.PolygonMoment
 import OAI.Combinatorics.HoneycombBridges.ExactLength
 import OAI.Combinatorics.HoneycombBridges.Geometry
+import OAI.Combinatorics.HoneycombChords
 import OAI.Combinatorics.HoneycombCorridor.CorridorTransfer
 import OAI.Combinatorics.IndependentSets.Main
 import OAI.Combinatorics.InfiniteMatroid.Corollaries
@@ -317,8 +334,10 @@ import OAI.Computability.DepthThree
 import OAI.Computability.DeterministicSum.Main
 import OAI.Computability.DirectedFeedback.Main
 import OAI.Computability.FourierCircuit.Main
+import OAI.Computability.FourierTransform.Main
 import OAI.Computability.GeneralizedCircuits.Mesh
 import OAI.Computability.Logspace.Deterministic
+import OAI.Computability.Logspace.Equality
 import OAI.Computability.LoopMatching.Endpoint
 import OAI.Computability.MatchingCount.ArgRoutine
 import OAI.Computability.MatchingCount.BinaryAlgorithm
@@ -402,6 +421,7 @@ import OAI.Computability.QuantumFactoring.Main
 import OAI.Computability.RandomMean.Main
 import OAI.Computability.RationalHitting.Main
 import OAI.Computability.Scheduling.Main
+import OAI.Computability.SpaceSimulation.Main
 import OAI.Computability.StarHeight.Main
 import OAI.Computability.Superstring.Main
 import OAI.Computability.TypeSystem.Normalization
@@ -678,6 +698,7 @@ import OAI.InformationTheory.QuantumCircuit.Regularity
 import OAI.InformationTheory.SecretKey.DimensionTen
 import OAI.InformationTheory.SecretKey.Main
 import OAI.InformationTheory.SoftChannel.Main
+import OAI.Internal.RootAlias
 import OAI.LinearAlgebra.Barker.Main
 import OAI.LinearAlgebra.CirculantHadamard.Main
 import OAI.LinearAlgebra.CliffordAlgebra.KugaSatake
@@ -732,6 +753,7 @@ import OAI.NumberTheory.OrdinaryCorrelations.AbsoluteDefect.Main
 import OAI.NumberTheory.OrdinaryCorrelations.Elliott.Main
 import OAI.NumberTheory.OrdinaryCorrelations.HighTrace.Main
 import OAI.NumberTheory.Ostmann.Main
+import OAI.NumberTheory.PadicHodge.IntegralComparison.ScalarGradedCupDeterminant
 import OAI.NumberTheory.PiExponent.Main
 import OAI.NumberTheory.PowerFree.Main
 import OAI.NumberTheory.PrimeGaps.RatioCorollary
@@ -901,3 +923,9 @@ import OAI.Geometry.Relativity.CKS.Main
 import OAI.Geometry.SurfaceImmersion.All
 
 import OAI.GroupTheory.PolycyclicRecognition
+
+-- Sogge's Euclidean local smoothing development and its consequences.
+import OAI.Analysis
+import OAI.Geometry
+import OAI.LinearAlgebra
+import OAI.MeasureTheory
